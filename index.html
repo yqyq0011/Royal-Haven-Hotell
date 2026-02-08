@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>فندق الملاذ الملكي - Royal Haven Hotel</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Cairo', sans-serif;
+      background: #fff;
+      color: #333;
+      direction: rtl;
+    }
+
+    /* شريط التنقل مربعات */
+    nav {
+      background: #000;
+      color: #d4af37;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+    }
+
+    nav h1 {
+      margin: 0;
+      font-size: 1.5rem;
+      animation: glow 2s infinite alternate;
+    }
+
+    @keyframes glow {
+      from { color: #d4af37; }
+      to { color: #fff; }
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 15px;
+      margin: 0;
+    }
+
+    nav ul li a {
+      background: #111;
+      color: #d4af37;
+      padding: 10px 15px;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: 0.3s;
+      border: 1px solid #d4af37;
+    }
+
+    nav ul li a:hover {
+      background: #d4af37;
+      color: #000;
+      transform: scale(1.1);
+    }
+
+    /* بانر رئيسي */
+    .hero {
+      background: url('aaa.jpg') no-repeat center center/cover;
+      height: 80vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.5);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      animation: fadeIn 2s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      margin: 0;
+      color: #d4af37;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      margin: 15px 0;
+    }
+
+    .btn {
+      background: #d4af37;
+      color: #000;
+      padding: 12px 25px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+      100% { transform: scale(1); }
+    }
+
+    .btn:hover {
+      background: #b38e2e;
+      color: white;
+    }
+
+    /* شخصية كيوت */
+    .mascot {
+      position: absolute;
+      bottom: 20px;
+      left: 20px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 2.5rem;
+      animation: floaty 3s infinite ease-in-out;
+      z-index: 2;
+    }
+
+    .hand {
+      animation: wave 2s infinite ease-in-out;
+    }
+
+    @keyframes wave {
+      0% { transform: rotate(0deg); }
+      50% { transform: rotate(20deg); }
+      100% { transform: rotate(0deg); }
+    }
+
+    @keyframes floaty {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    /* نجوم بالخلفية */
+    .star {
+      position: absolute;
+      width: 5px;
+      height: 5px;
+      background: #fff;
+      border-radius: 50%;
+      animation: twinkle 3s infinite;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.2; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.5); }
+    }
+
+    /* قسم الغرف */
+    .rooms {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+      padding: 60px;
+      background: #f9f9f9;
+    }
+
+    .room-card {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+      overflow: hidden;
+      transition: transform 0.3s;
+      animation: float 4s infinite ease-in-out;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+      100% { transform: translateY(0); }
+    }
+
+    .room-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .room-card h3 {
+      color: #d4af37;
+      margin: 15px;
+    }
+
+    .room-card p {
+      margin: 0 15px 20px;
+    }
+
+    /* قسم الترحيب */
+    .welcome {
+      display: flex;
+      align-items: center;
+      padding: 60px;
+      background: #fff;
+      flex-wrap: wrap;
+    }
+
+    .welcome img {
+      width: 45%;
+      border-radius: 12px;
+      margin: 20px;
+      animation: bounce 3s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+
+    .welcome-text {
+      width: 45%;
+      min-width: 250px;
+    }
+
+    .welcome h2 {
+      color: #d4af37;
+    }
+
+    /* الفوتر */
+    footer {
+      background: #000;
+      color: #d4af37;
+      text-align: center;
+      padding: 25px;
+    }
+
+    footer p {
+      margin: 5px 0;
+    }
+  </style>
+</head>
+<body>
+  <!-- شريط التنقل -->
+  <nav>
+    <h1>Royal Haven Hotel</h1>
+    <ul>
+      <li><a href="index.html">الرئيسية</a></li>
+      <li><a href="rooms.html">الغرف</a></li>
+      <li><a href="services.html">الخدمات</a></li>
+      <li><a href="gallery.html">المعرض</a></li>
+      <li><a href="contact.html">التواصل</a></li>
+    </ul>
+  </nav>
+
+  <!-- بانر رئيسي بصورة المبنى -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Royal Haven Hotel</h1>
+      <p>رفاهية • راحة • أناقة</p>
+      <a href="rooms.html" class="btn">احجز الآن</a>
+    </div>
+    <!-- شخصية كيوت -->
+    <div class="mascot">
+      <div class="face">😊</div>
+      <div class="hand">👋</div>
+    </div>
+    <!-- نجوم متحركة -->
+    <div class="star" style="top:20%; left:30%; animation-delay:0s;"></div>
+    <div class="star" style="top:40%; left:60%; animation-delay:1s;"></div>
+    <div class="star" style="top:70%; left:20%; animation-delay:2s;"></div>
+    <div class="star" style="top:50%; left:80%; animation-delay:1.5s;"></div>
+  </section>
+
+  <!-- قسم الغرف -->
+  <section id="rooms" class="rooms">
+    <div class="room-card">
+      <img src="bbb.webp" alt="غرفة رمادية">
+      <h3>غرفة رمادية أنيقة</h3>
+      <p>تصميم بسيط وهادئ يوفر الراحة والسكينة.</p>
+    </div>
+    <div class="room-card">
+    <div class="room-card">
+      <img src="aaa.jpg" alt="مبنى الفندق">
+      <h3>إطلالة المبنى</h3>
+      <p>واجهة الفندق الفاخرة التي ترحب بكم.</p>
+    </div>
+    <div class="room-card">
+      <img src="ccc.webp" alt="الاستقبال">
+      <h3>خدمات الاستقبال</h3>
+      <p>فريق الاستقبال جاهز لخدمتكم على مدار الساعة.</p>
+    </div>
+  </section>
+
+  <!-- قسم الترحيب بصورة الاستقبال -->
+  <section class="welcome">
+    <div class="welcome-text">
+      <h2>مرحبا بكم</h2>
+      <p>
+        استمتع بتجربة ملكية لا تُنسى في فندق الملاذ الملكي.<br>
+        Discover unforgettable royal luxury at Royal Haven Hotel.
+      </p>
+    </div>
+    <img src="ccc.webp" alt="غرفة الاستقبال">
+  </section>
+
+  <!-- قسم التواصل -->
+  <footer>
+    <p>📍 عمان، الأردن</p>
+    <p>📞 +962-123-456-789</p>
+    <p>© 2026 فندق الملاذ الملكي • Royal Haven Hotel</p>
+  </footer>
+</body>
+</html>
